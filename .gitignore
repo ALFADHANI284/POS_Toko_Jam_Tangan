@@ -1,0 +1,5 @@
+.env 
+.env.example
+.referensi.png
+
+.phpunit.cache
