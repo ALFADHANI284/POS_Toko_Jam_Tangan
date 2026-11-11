@@ -1,0 +1,501 @@
+/* ChronoCraft POS - Modern UI matching refrensi.png */
+:root {
+    --bg-main: #f5f6fa;
+    --card-bg: #ffffff;
+    --text-primary: #18191f;
+    --text-secondary: #717579;
+    --accent-orange: #ff603e;
+    --accent-orange-hover: #e55333;
+    --accent-dark: #1e1e2d;
+    --accent-dark-hover: #151521;
+    --card-radius: 20px;
+    --pill-radius: 50px;
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    --border-color: #f0f1f5;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Slim Left Dock */
+.left-dock {
+    width: 70px;
+    background: #ffffff;
+    border-right: 1px solid var(--border-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0;
+    z-index: 1030;
+}
+
+.dock-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 1.25rem;
+    transition: all 0.2s ease;
+    margin-bottom: 12px;
+}
+
+.dock-icon:hover, .dock-icon.active {
+    background: #f4f5f8;
+    color: var(--text-primary);
+}
+
+.dock-icon.theme-btn {
+    border: 1px solid #e9ecef;
+}
+
+/* Main Content Wrapper */
+.main-wrapper {
+    margin-left: 70px;
+    min-height: 100vh;
+    padding: 24px 32px 60px 32px;
+}
+
+/* Top Navigation Bar */
+.top-navbar {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 12px 24px;
+    margin-bottom: 28px;
+    box-shadow: var(--card-shadow);
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff603e 0%, #ff8559 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+}
+
+.brand-title {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #111;
+    letter-spacing: -0.5px;
+}
+
+/* Nav Pills */
+.nav-pills-custom {
+    display: flex;
+    background: #f7f8fa;
+    padding: 6px;
+    border-radius: var(--pill-radius);
+    gap: 4px;
+}
+
+.nav-pill-item {
+    padding: 8px 18px;
+    border-radius: var(--pill-radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.nav-pill-item:hover {
+    color: var(--text-primary);
+}
+
+.nav-pill-item.active {
+    background: var(--accent-dark);
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(30, 30, 45, 0.2);
+}
+
+/* Top User Bar */
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ffe3db;
+    color: var(--accent-orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+/* Cards */
+.custom-card {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    border: none;
+    box-shadow: var(--card-shadow);
+    padding: 24px;
+    margin-bottom: 24px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-card:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Greeting */
+.greeting-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+}
+
+.greeting-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* Balance Card */
+.balance-card {
+    background: #ffffff;
+}
+
+.balance-amount {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 8px 0;
+    letter-spacing: -1px;
+}
+
+.badge-growth {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #e6f8f0;
+    color: #0bb783;
+}
+
+.badge-growth.negative {
+    background: #ffe2e5;
+    color: #f64e60;
+}
+
+/* Orange Gradient Card */
+.gradient-stat-card {
+    background: linear-gradient(135deg, #ff603e 0%, #ff7f50 100%);
+    color: #ffffff;
+    border-radius: var(--card-radius);
+    padding: 22px;
+}
+
+.gradient-stat-card .stat-label {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.gradient-stat-card .stat-value {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 8px 0;
+}
+
+.gradient-stat-card .stat-badge {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* White Stat Cards */
+.mini-stat-card {
+    background: #ffffff;
+    border-radius: var(--card-radius);
+    padding: 22px;
+    box-shadow: var(--card-shadow);
+}
+
+.mini-stat-card .stat-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.mini-stat-card .stat-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 8px 0;
+}
+
+/* Action Buttons */
+.btn-dark-pill {
+    background: var(--accent-dark);
+    color: #ffffff;
+    border-radius: var(--pill-radius);
+    padding: 10px 22px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-dark-pill:hover {
+    background: #11111a;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.btn-light-pill {
+    background: #f4f5f8;
+    color: var(--text-primary);
+    border-radius: var(--pill-radius);
+    padding: 10px 22px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-light-pill:hover {
+    background: #e9ecf2;
+    color: var(--text-primary);
+}
+
+.btn-orange-pill {
+    background: var(--accent-orange);
+    color: #ffffff;
+    border-radius: var(--pill-radius);
+    padding: 10px 22px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-orange-pill:hover {
+    background: var(--accent-orange-hover);
+    color: #ffffff;
+}
+
+/* Table Style */
+.table-custom {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.table-custom th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #8c9097;
+    border-top: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 14px 16px;
+}
+
+.table-custom td {
+    padding: 16px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.92rem;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-badge.completed {
+    background: #e6f8f0;
+    color: #0bb783;
+}
+
+.status-badge.pending {
+    background: #fff8dd;
+    color: #ffaa00;
+}
+
+.status-badge.cancelled {
+    background: #ffe2e5;
+    color: #f64e60;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-badge.completed .status-dot {
+    background: #0bb783;
+}
+
+.status-badge.pending .status-dot {
+    background: #ffaa00;
+}
+
+/* POS Specific */
+.product-card {
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    padding: 16px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-card:hover {
+    border-color: var(--accent-orange);
+    box-shadow: 0 6px 20px rgba(255, 96, 62, 0.12);
+    transform: translateY(-2px);
+}
+
+.product-card:active {
+    transform: scale(0.98);
+    background-color: #f8f9fc;
+}
+
+.product-badge-brand {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent-orange);
+    background: #fff1ed;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.product-price-tag {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.cart-sticky-panel {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    position: sticky;
+    top: 24px;
+}
+
+.discount-tier-badge {
+    background: #f0f4ff;
+    color: #3b82f6;
+    border: 1px dashed #93c5fd;
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+}
+
+/* Sleek Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f3f7;
+    border-radius: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Fixed Height Scrollable Table Containers */
+.table-scroll-container {
+    overflow-y: auto;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+.table-scroll-container thead th {
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    z-index: 2;
+    box-shadow: 0 1px 0 var(--border-color);
+}
+
+.table-scroll-dashboard {
+    max-height: 235px;
+}
+
+.table-scroll-manage {
+    max-height: 400px;
+}
+
+.table-scroll-catalog {
+    max-height: 620px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Thermal receipt print view */
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+    .left-dock, .top-navbar, .no-print {
+        display: none !important;
+    }
+    .main-wrapper {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .receipt-container {
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+        max-width: 400px !important;
+        margin: 0 auto !important;
+    }
+}
