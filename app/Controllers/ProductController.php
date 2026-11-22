@@ -34,6 +34,7 @@ class ProductController extends Controller
         $this->render('products/index', [
             'title' => 'Manajemen Produk Jam Tangan',
             'active_tab' => 'manage',
+            'manage_section' => 'products',
             'products' => $products,
             'categories' => $categories,
             'brands' => $brands,
@@ -112,7 +113,7 @@ class ProductController extends Controller
         ]);
 
         $this->flash('success', "Jam tangan '{$name}' berhasil ditambahkan ke inventaris!");
-        $this->redirect('/products');
+        $this->redirect('/manage/products');
     }
 
     public function edit(Request $request, int $id): void
@@ -120,7 +121,7 @@ class ProductController extends Controller
         $product = $this->productModel->find($id);
         if (!$product) {
             $this->flash('error', 'Produk tidak ditemukan.');
-            $this->redirect('/products');
+            $this->redirect('/manage/products');
         }
 
         $categories = $this->categoryModel->all('name ASC');
@@ -129,6 +130,7 @@ class ProductController extends Controller
         $this->render('products/edit', [
             'title' => 'Edit Jam Tangan - ' . $product['name'],
             'active_tab' => 'manage',
+            'manage_section' => 'products',
             'product' => $product,
             'categories' => $categories,
             'brands' => $brands,
@@ -142,7 +144,7 @@ class ProductController extends Controller
         $product = $this->productModel->find($id);
         if (!$product) {
             $this->flash('error', 'Produk tidak ditemukan.');
-            $this->redirect('/products');
+            $this->redirect('/manage/products');
         }
 
         $code = $request->input('code');
@@ -199,7 +201,7 @@ class ProductController extends Controller
         ]);
 
         $this->flash('success', "Informasi jam tangan '{$name}' berhasil diperbarui!");
-        $this->redirect('/products');
+        $this->redirect('/manage/products');
     }
 
     public function delete(Request $request, int $id): void
@@ -220,7 +222,7 @@ class ProductController extends Controller
             }
         }
 
-        $this->redirect('/products');
+        $this->redirect('/manage/products');
     }
 
     private function handleImageUpload(?array $file): ?string

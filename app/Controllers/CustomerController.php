@@ -27,6 +27,7 @@ class CustomerController extends Controller
         $this->render('customers/index', [
             'title' => 'Manajemen Pelanggan & Member Toko',
             'active_tab' => 'manage',
+            'manage_section' => 'customers',
             'customers' => $customers,
             'search' => $search,
         ]);
@@ -77,7 +78,7 @@ class CustomerController extends Controller
         }
 
         $this->flash('success', "Pelanggan '{$name}' ({$code}) berhasil didaftarkan.");
-        $this->redirect('/customers');
+        $this->redirect('/manage/customers');
     }
 
     public function update(Request $request, int $id): void
@@ -102,7 +103,7 @@ class CustomerController extends Controller
         ]);
 
         $this->flash('success', "Data pelanggan '{$name}' berhasil diperbarui.");
-        $this->redirect('/customers');
+        $this->redirect('/manage/customers');
     }
 
     public function delete(Request $request, int $id): void
@@ -111,6 +112,6 @@ class CustomerController extends Controller
 
         $this->customerModel->delete($id);
         $this->flash('success', "Pelanggan berhasil dihapus.");
-        $this->redirect('/customers');
+        $this->redirect('/manage/customers');
     }
 }

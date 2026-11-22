@@ -22,6 +22,7 @@ class CategoryController extends Controller
         $this->render('categories/index', [
             'title' => 'Kategori Jam Tangan',
             'active_tab' => 'manage',
+            'manage_section' => 'categories',
             'categories' => $categories,
         ]);
     }
@@ -53,7 +54,7 @@ class CategoryController extends Controller
         ]);
 
         $this->flash('success', "Kategori '{$name}' berhasil ditambahkan.");
-        $this->redirect('/categories');
+        $this->redirect('/manage/categories');
     }
 
     public function update(Request $request, int $id): void
@@ -77,7 +78,7 @@ class CategoryController extends Controller
         ]);
 
         $this->flash('success', "Kategori berhasil diperbarui.");
-        $this->redirect('/categories');
+        $this->redirect('/manage/categories');
     }
 
     public function delete(Request $request, int $id): void
@@ -88,11 +89,11 @@ class CategoryController extends Controller
         $prodCount = (int)($this->categoryModel->fetchOne("SELECT COUNT(*) as count FROM products WHERE category_id = :id", ['id' => $id])['count'] ?? 0);
         if ($prodCount > 0) {
             $this->flash('error', "Kategori tidak dapat dihapus karena masih digunakan oleh {$prodCount} produk.");
-            $this->redirect('/categories');
+            $this->redirect('/manage/categories');
         }
 
         $this->categoryModel->delete($id);
         $this->flash('success', "Kategori berhasil dihapus.");
-        $this->redirect('/categories');
+        $this->redirect('/manage/categories');
     }
 }

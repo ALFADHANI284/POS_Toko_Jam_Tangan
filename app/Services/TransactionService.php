@@ -23,7 +23,7 @@ class TransactionService
 
     public function __construct(?PricingCalculator $calculator = null)
     {
-        $this->calculator = $calculator ?? new PricingCalculator(10.0);
+        $this->calculator = $calculator ?? new PricingCalculator();
         $this->productModel = new Product();
         $this->transactionModel = new Transaction();
         $this->itemModel = new TransactionItem();

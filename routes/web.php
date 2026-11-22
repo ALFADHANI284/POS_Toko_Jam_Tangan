@@ -31,6 +31,31 @@ $router->get('/transactions', [TransactionController::class, 'index'], ['auth'])
 $router->get('/transactions/receipt/{id}', [TransactionController::class, 'receipt'], ['auth']);
 
 // Tab Manage (CRUD Produk Jam Tangan, Kategori, Brand, Pelanggan)
+$router->get('/manage', function() { header('Location: ' . url('/manage/products')); exit; }, ['auth']);
+
+$router->get('/manage/products', [ProductController::class, 'index'], ['auth']);
+$router->get('/manage/products/create', [ProductController::class, 'create'], ['auth']);
+$router->post('/manage/products/store', [ProductController::class, 'store'], ['auth']);
+$router->get('/manage/products/edit/{id}', [ProductController::class, 'edit'], ['auth']);
+$router->post('/manage/products/update/{id}', [ProductController::class, 'update'], ['auth']);
+$router->post('/manage/products/delete/{id}', [ProductController::class, 'delete'], ['auth']);
+
+$router->get('/manage/categories', [CategoryController::class, 'index'], ['auth']);
+$router->post('/manage/categories/store', [CategoryController::class, 'store'], ['auth']);
+$router->post('/manage/categories/update/{id}', [CategoryController::class, 'update'], ['auth']);
+$router->post('/manage/categories/delete/{id}', [CategoryController::class, 'delete'], ['auth']);
+
+$router->get('/manage/brands', [BrandController::class, 'index'], ['auth']);
+$router->post('/manage/brands/store', [BrandController::class, 'store'], ['auth']);
+$router->post('/manage/brands/update/{id}', [BrandController::class, 'update'], ['auth']);
+$router->post('/manage/brands/delete/{id}', [BrandController::class, 'delete'], ['auth']);
+
+$router->get('/manage/customers', [CustomerController::class, 'index'], ['auth']);
+$router->post('/manage/customers/store', [CustomerController::class, 'store'], ['auth']);
+$router->post('/manage/customers/update/{id}', [CustomerController::class, 'update'], ['auth']);
+$router->post('/manage/customers/delete/{id}', [CustomerController::class, 'delete'], ['auth']);
+
+// Backward-compatibility aliases
 $router->get('/products', [ProductController::class, 'index'], ['auth']);
 $router->get('/products/create', [ProductController::class, 'create'], ['auth']);
 $router->post('/products/store', [ProductController::class, 'store'], ['auth']);

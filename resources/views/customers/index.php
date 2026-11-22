@@ -2,6 +2,8 @@
 use App\Core\Session;
 ?>
 
+<?php require dirname(__DIR__) . '/partials/manage_nav.php'; ?>
+
 <div class="row g-4">
     <!-- Left Column: Add Customer -->
     <div class="col-lg-4">
@@ -9,7 +11,7 @@ use App\Core\Session;
             <h5 class="fw-bold text-dark mb-1">Daftar Member / Pelanggan</h5>
             <p class="text-secondary small mb-3">Registrasi pelanggan toko jam tangan untuk program loyalitas.</p>
 
-            <form action="<?= url('/customers/store') ?>" method="POST">
+            <form action="<?= url('/manage/customers/store') ?>" method="POST">
                 <input type="hidden" name="_csrf_token" value="<?= Session::csrfToken() ?>">
                 
                 <div class="mb-3">
@@ -53,7 +55,7 @@ use App\Core\Session;
                     <span class="text-secondary small">Total <?= count($customers) ?> pelanggan terdaftar</span>
                 </div>
                 <!-- Search Form -->
-                <form action="<?= url('/customers') ?>" method="GET" class="d-flex align-items-center">
+                <form action="<?= url('/manage/customers') ?>" method="GET" class="d-flex align-items-center">
                     <div class="input-group input-group-sm">
                         <input type="text" name="search" class="form-control rounded-start-pill" placeholder="Cari nama/telepon..." value="<?= htmlspecialchars($search ?? '') ?>">
                         <button class="btn btn-dark-pill rounded-end-pill px-3" type="submit"><i class="bi bi-search"></i></button>
@@ -102,12 +104,61 @@ use App\Core\Session;
                                     Rp <?= number_format($c['total_spent'], 0, ',', '.') ?>
                                 </td>
                                 <td class="text-end">
-                                    <form action="<?= url('/customers/delete/' . $c['id']) ?>" method="POST" onsubmit="return confirm('Hapus pelanggan ini?');" class="d-inline">
-                                        <input type="hidden" name="_csrf_token" value="<?= Session::csrfToken() ?>">
-                                        <button type="submit" class="btn btn-sm btn-light rounded-pill px-2 py-1 text-danger">
-                                            <i class="bi bi-trash"></i>
+                                    <div class="d-inline-flex gap-1">
+                                        <button type="button" class="btn btn-sm btn-light rounded-pill px-2 py-1 text-primary" title="Edit Pelanggan" data-bs-toggle="modal" data-bs-target="#editCustomerModal<?= $c['id'] ?>">
+                                            <i class="bi bi-pencil-square"></i>
                                         </button>
-                                    </form>
+                                        <form action="<?= url('/manage/customers/delete/' . $c['id']) ?>" method="POST" onsubmit="return confirm('Hapus pelanggan ini?');" class="d-inline">
+                                            <input type="hidden" name="_csrf_token" value="<?= Session::csrfToken() ?>">
+                                            <button type="submit" class="btn btn-sm btn-light rounded-pill px-2 py-1 text-danger" title="Hapus Pelanggan">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                    <!-- Modal Edit Customer -->
+                                    <div class="modal fade" id="editCustomerModal<?= $c['id'] ?>" tabindex="-1" aria-hidden="true" style="text-align: left;">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content rounded-4 border-0 p-3 shadow">
+                                                <div class="modal-header border-0 pb-0">
+                                                    <h5 class="modal-title fw-bold text-dark">Edit Pelanggan / Member</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <form action="<?= url('/manage/customers/update/' . $c['id']) ?>" method="POST">
+                                                    <input type="hidden" name="_csrf_token" value="<?= Session::csrfToken() ?>">
+                                                    <div class="modal-body">
+                                                        <div class="mb-3">
+                                                            <label class="form-label small fw-bold text-secondary">Nama Lengkap <span class="text-danger">*</span></label>
+                                                            <input type="text" name="name" class="form-control" value="<?= htmlspecialchars($c['name']) ?>" required>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label class="form-label small fw-bold text-secondary">No. Telepon / WhatsApp</label>
+                                                            <input type="text" name="phone" class="form-control" value="<?= htmlspecialchars($c['phone'] ?? '') ?>">
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label class="form-label small fw-bold text-secondary">Email</label>
+                                                            <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($c['email'] ?? '') ?>">
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label class="form-label small fw-bold text-secondary">Tingkat Member (Tier)</label>
+                                                            <select name="member_tier" class="form-select">
+                                                                <option value="Regular" <?= $c['member_tier'] === 'Regular' ? 'selected' : '' ?>>Regular</option>
+                                                                <option value="Silver" <?= $c['member_tier'] === 'Silver' ? 'selected' : '' ?>>Silver</option>
+                                                                <option value="Gold" <?= $c['member_tier'] === 'Gold' ? 'selected' : '' ?>>Gold</option>
+                                                                <option value="VIP" <?= $c['member_tier'] === 'VIP' ? 'selected' : '' ?>>VIP</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer border-0">
+                                                        <button type="button" class="btn btn-light-pill" data-bs-dismiss="modal">Batal</button>
+                                                        <button type="submit" class="btn btn-dark-pill">
+                                                            <i class="bi bi-check2-circle me-1"></i> Simpan Perubahan
+                                                        </button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
                             <?php endforeach; ?>

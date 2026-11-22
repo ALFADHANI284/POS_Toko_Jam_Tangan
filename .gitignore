@@ -3,3 +3,5 @@
 .referensi.png
 
 .phpunit.cache
+/assets/
+/uploads/

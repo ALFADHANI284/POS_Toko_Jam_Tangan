@@ -341,8 +341,11 @@ Untuk membuktikan kualitas kode bebas bug (*clean code*), project ini dilengkapi
 ### Cara Menjalankan Uji Coba:
 Buka terminal di root project dan jalankan:
 ```bash
-php vendor/bin/phpunit
+composer test
+# atau untuk checklist rapi:
+.\vendor\bin\phpunit --testdox
 ```
+> Panduan lengkap dan contekan tanya jawab sidang UKK seputar pengujian: **[TESTING.md](TESTING.md)**
 
 ### Hasil Pengujian:
 ```text

@@ -10,12 +10,12 @@ use App\Core\Session;
                     <h4 class="fw-bold text-dark mb-1">Edit Jam Tangan</h4>
                     <span class="text-secondary small"><?= htmlspecialchars($product['name']) ?> (<?= htmlspecialchars($product['code']) ?>)</span>
                 </div>
-                <a href="<?= url('/products') ?>" class="btn btn-sm btn-light-pill">
+                <a href="<?= url('/manage/products') ?>" class="btn btn-sm btn-light-pill">
                     <i class="bi bi-arrow-left"></i> Kembali
                 </a>
             </div>
 
-            <form action="<?= url('/products/update/' . $product['id']) ?>" method="POST" enctype="multipart/form-data">
+            <form action="<?= url('/manage/products/update/' . $product['id']) ?>" method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="_csrf_token" value="<?= Session::csrfToken() ?>">
 
                 <div class="row g-3">
@@ -129,7 +129,7 @@ use App\Core\Session;
                 </div>
 
                 <div class="mt-4 pt-3 border-top text-end">
-                    <a href="<?= url('/products') ?>" class="btn btn-light-pill me-2">Batal</a>
+                    <a href="<?= url('/manage/products') ?>" class="btn btn-light-pill me-2">Batal</a>
                     <button type="submit" class="btn btn-dark-pill px-4">
                         <i class="bi bi-save me-1"></i> Simpan Perubahan
                     </button>

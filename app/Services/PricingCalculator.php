@@ -2,15 +2,16 @@
 
 namespace App\Services;
 
+use App\Core\Env;
 use InvalidArgumentException;
 
 class PricingCalculator
 {
     private float $taxRatePercent;
 
-    public function __construct(float $taxRatePercent = 10.0)
+    public function __construct(?float $taxRatePercent = null)
     {
-        $this->taxRatePercent = $taxRatePercent;
+        $this->taxRatePercent = $taxRatePercent ?? (float)Env::get('TAX_PERCENTAGE', 10.0);
     }
 
     /**

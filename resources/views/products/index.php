@@ -2,27 +2,23 @@
 use App\Core\Session;
 ?>
 
+<?php require dirname(__DIR__) . '/partials/manage_nav.php'; ?>
+
 <div class="custom-card">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
         <div>
             <h4 class="fw-bold text-dark mb-1">Koleksi Jam Tangan & Inventaris</h4>
             <span class="text-secondary small">Kelola katalog produk, harga jual, spesifikasi, dan stok fisik jam tangan</span>
         </div>
-        <div class="d-flex gap-2">
-            <a href="<?= url('/categories') ?>" class="btn btn-light-pill">
-                <i class="bi bi-folder2 me-1"></i> Kategori
-            </a>
-            <a href="<?= url('/brands') ?>" class="btn btn-light-pill">
-                <i class="bi bi-award me-1"></i> Brand
-            </a>
-            <a href="<?= url('/products/create') ?>" class="btn btn-dark-pill">
+        <div>
+            <a href="<?= url('/manage/products/create') ?>" class="btn btn-dark-pill">
                 <i class="bi bi-plus-lg me-1"></i> Tambah Jam Tangan
             </a>
         </div>
     </div>
 
     <!-- Filter Form -->
-    <form action="<?= url('/products') ?>" method="GET" class="row g-2 mb-4">
+    <form action="<?= url('/manage/products') ?>" method="GET" class="row g-2 mb-4">
         <div class="col-md-4">
             <div class="input-group">
                 <span class="input-group-text bg-white border-end-0 rounded-start-pill"><i class="bi bi-search text-muted"></i></span>
@@ -130,10 +126,10 @@ use App\Core\Session;
                         </td>
                         <td class="text-end">
                             <div class="d-inline-flex gap-1">
-                                <a href="<?= url('/products/edit/' . $p['id']) ?>" class="btn btn-sm btn-light rounded-pill px-2 py-1 text-primary" title="Edit">
+                                <a href="<?= url('/manage/products/edit/' . $p['id']) ?>" class="btn btn-sm btn-light rounded-pill px-2 py-1 text-primary" title="Edit">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
-                                <form action="<?= url('/products/delete/' . $p['id']) ?>" method="POST" onsubmit="return confirm('Hapus produk jam tangan ini?');" class="d-inline">
+                                <form action="<?= url('/manage/products/delete/' . $p['id']) ?>" method="POST" onsubmit="return confirm('Hapus produk jam tangan ini?');" class="d-inline">
                                     <input type="hidden" name="_csrf_token" value="<?= Session::csrfToken() ?>">
                                     <button type="submit" class="btn btn-sm btn-light rounded-pill px-2 py-1 text-danger" title="Hapus">
                                         <i class="bi bi-trash"></i>

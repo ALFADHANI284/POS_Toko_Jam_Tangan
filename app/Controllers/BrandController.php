@@ -22,6 +22,7 @@ class BrandController extends Controller
         $this->render('brands/index', [
             'title' => 'Brand & Manufaktur Jam Tangan',
             'active_tab' => 'manage',
+            'manage_section' => 'brands',
             'brands' => $brands,
         ]);
     }
@@ -46,7 +47,7 @@ class BrandController extends Controller
         ]);
 
         $this->flash('success', "Brand '{$name}' berhasil ditambahkan.");
-        $this->redirect('/brands');
+        $this->redirect('/manage/brands');
     }
 
     public function update(Request $request, int $id): void
@@ -69,7 +70,7 @@ class BrandController extends Controller
         ]);
 
         $this->flash('success', "Brand berhasil diperbarui.");
-        $this->redirect('/brands');
+        $this->redirect('/manage/brands');
     }
 
     public function delete(Request $request, int $id): void
@@ -79,11 +80,11 @@ class BrandController extends Controller
         $prodCount = (int)($this->brandModel->fetchOne("SELECT COUNT(*) as count FROM products WHERE brand_id = :id", ['id' => $id])['count'] ?? 0);
         if ($prodCount > 0) {
             $this->flash('error', "Brand tidak dapat dihapus karena masih digunakan oleh {$prodCount} produk.");
-            $this->redirect('/brands');
+            $this->redirect('/manage/brands');
         }
 
         $this->brandModel->delete($id);
         $this->flash('success', "Brand berhasil dihapus.");
-        $this->redirect('/brands');
+        $this->redirect('/manage/brands');
     }
 }

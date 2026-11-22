@@ -466,6 +466,6 @@ const posApp = new ChronoPos({
     taxRate: <?= (float)$taxRate ?>,
     csrfToken: '<?= Session::csrfToken() ?>',
     checkoutUrl: '<?= url('/pos/checkout') ?>',
-    createMemberUrl: '<?= url('/customers/store') ?>'
+    createMemberUrl: '<?= url('/manage/customers/store') ?>'
 });
 </script>

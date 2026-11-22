@@ -205,24 +205,31 @@ Proyek ini telah dikonfigurasikan agar langsung terintegrasi dengan **Laragon** 
 
 ## Menjalankan Pengujian Otomatis (PHPUnit)
 
-Aplikasi dilengkapi unit test komprehensif yang menguji logika bisnis perhitungan subtotal, diskon bertingkat, pajak PPN 10%, pemotongan stok otomatis, dan relasi model:
+Aplikasi dilengkapi unit test komprehensif yang menguji logika bisnis perhitungan subtotal, diskon bertingkat, pajak PPN, pemotongan stok otomatis, dan relasi model.
+
+Panduan lengkap, rincian 15 skenario pengujian, dan contekan tanya jawab sidang UKK dapat dibaca di:
+👉 **[TESTING.md](TESTING.md)**
 
 ```bash
-vendor/bin/phpunit
+# Opsi 1: Jalankan semua pengujian via Composer
+composer test
+
+# Opsi 2: Tampilkan checklist nama fitur (Disarankan untuk demo UKK)
+.\vendor\bin\phpunit --testdox
 ```
 
 Hasil eksekusi tes:
-```
+```text
 PHPUnit 13.4.6 by Sebastian Bergmann and contributors.
 
 Runtime:       PHP 8.4.13
 Configuration: .../phpunit.xml
 
-..............                                                    14 / 14 (100%)
+...............                                                   15 / 15 (100%)
 
-Time: 00:00.035, Memory: 20.00 MB
+Time: 00:00.066, Memory: 20.00 MB
 
-OK (14 tests, 49 assertions)
+OK (15 tests, 51 assertions)
 ```
 
 ---

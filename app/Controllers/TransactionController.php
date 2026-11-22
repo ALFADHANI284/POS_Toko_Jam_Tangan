@@ -34,7 +34,7 @@ class TransactionController extends Controller
         $this->customerModel = new Customer();
         $this->discountModel = new Discount();
         $this->transactionModel = new Transaction();
-        $this->calculator = new PricingCalculator(10.0);
+        $this->calculator = new PricingCalculator();
         $this->transactionService = new TransactionService($this->calculator);
     }
 

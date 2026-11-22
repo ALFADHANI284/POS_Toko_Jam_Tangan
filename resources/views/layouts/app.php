@@ -42,8 +42,8 @@ $activeTab = $active_tab ?? 'overview';
         <a href="<?= url('/pos') ?>" class="dock-icon <?= $activeTab === 'activity' ? 'active' : '' ?>" title="Kasir & Transaksi POS">
             <i class="bi bi-receipt-cutoff"></i>
         </a>
-        <a href="<?= url('/products') ?>" class="dock-icon <?= $activeTab === 'manage' ? 'active' : '' ?>" title="Manajemen Jam Tangan">
-            <i class="bi bi-watch"></i>
+        <a href="<?= url('/manage/products') ?>" class="dock-icon <?= $activeTab === 'manage' ? 'active' : '' ?>" title="Manajemen & Master Data">
+            <i class="bi bi-boxes"></i>
         </a>
         <a href="<?= url('/discounts') ?>" class="dock-icon <?= $activeTab === 'program' ? 'active' : '' ?>" title="Program Diskon Bertingkat">
             <i class="bi bi-tag-fill"></i>
@@ -88,7 +88,7 @@ $activeTab = $active_tab ?? 'overview';
             <a href="<?= url('/dashboard') ?>" class="nav-pill-item <?= $activeTab === 'overview' ? 'active' : '' ?>">Overview</a>
             <a href="<?= url('/pos') ?>" class="nav-pill-item <?= ($activeTab === 'activity' && str_contains($_SERVER['REQUEST_URI'] ?? '', '/pos')) ? 'active' : '' ?>">Kasir POS</a>
             <a href="<?= url('/transactions') ?>" class="nav-pill-item <?= ($activeTab === 'activity' && str_contains($_SERVER['REQUEST_URI'] ?? '', '/transactions')) ? 'active' : '' ?>">Activity</a>
-            <a href="<?= url('/products') ?>" class="nav-pill-item <?= $activeTab === 'manage' ? 'active' : '' ?>">Manage</a>
+            <a href="<?= url('/manage/products') ?>" class="nav-pill-item <?= $activeTab === 'manage' ? 'active' : '' ?>">Manage</a>
             <a href="<?= url('/discounts') ?>" class="nav-pill-item <?= $activeTab === 'program' ? 'active' : '' ?>">Program</a>
             <?php if (Auth::isAdmin()): ?>
             <a href="<?= url('/users') ?>" class="nav-pill-item <?= $activeTab === 'account' ? 'active' : '' ?>">Account</a>
@@ -192,7 +192,7 @@ $activeTab = $active_tab ?? 'overview';
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <form action="<?= url('/products') ?>" method="GET">
+                <form action="<?= url('/manage/products') ?>" method="GET">
                     <div class="input-group">
                         <span class="input-group-text bg-white border-end-0 rounded-start-pill"><i class="bi bi-search"></i></span>
                         <input type="text" name="search" class="form-control border-start-0 rounded-end-pill py-2" placeholder="Ketik nama jam, brand, atau kode SKU..." autofocus>

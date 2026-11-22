@@ -35,7 +35,7 @@
                 <a href="<?= url('/pos') ?>" class="btn btn-dark-pill flex-fill text-center d-flex align-items-center justify-content-center gap-2">
                     <i class="bi bi-arrow-left-right"></i> Kasir POS
                 </a>
-                <a href="<?= url('/products/create') ?>" class="btn btn-light-pill flex-fill text-center d-flex align-items-center justify-content-center gap-2">
+                <a href="<?= url('/manage/products/create') ?>" class="btn btn-light-pill flex-fill text-center d-flex align-items-center justify-content-center gap-2">
                     <i class="bi bi-plus-lg"></i> Jam Tangan
                 </a>
             </div>
@@ -100,7 +100,7 @@
                             <div class="fw-bold text-dark small"><?= htmlspecialchars($lowItem['name']) ?></div>
                             <div class="text-muted" style="font-size: 0.72rem;"><?= htmlspecialchars($lowItem['brand_name']) ?> • Sisa: <strong class="text-danger"><?= $lowItem['stock'] ?> unit</strong></div>
                         </div>
-                        <a href="<?= url('/products/edit/' . $lowItem['id']) ?>" class="btn btn-sm btn-light rounded-pill px-2 py-1" style="font-size: 0.75rem;">Restock</a>
+                        <a href="<?= url('/manage/products/edit/' . $lowItem['id']) ?>" class="btn btn-sm btn-light rounded-pill px-2 py-1" style="font-size: 0.75rem;">Restock</a>
                     </div>
                     <?php endforeach; ?>
                 </div>
