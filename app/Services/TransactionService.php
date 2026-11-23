@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Core\Database;
 use App\Models\Customer;
+use App\Models\Discount;
 use App\Models\Product;
 use App\Models\Transaction;
 use App\Models\TransactionDiscount;
@@ -19,6 +20,7 @@ class TransactionService
     private Transaction $transactionModel;
     private TransactionItem $itemModel;
     private TransactionDiscount $discountModel;
+    private Discount $discountMasterModel;
     private Customer $customerModel;
 
     public function __construct(?PricingCalculator $calculator = null)
@@ -28,6 +30,7 @@ class TransactionService
         $this->transactionModel = new Transaction();
         $this->itemModel = new TransactionItem();
         $this->discountModel = new TransactionDiscount();
+        $this->discountMasterModel = new Discount();
         $this->customerModel = new Customer();
     }
 
@@ -107,7 +110,33 @@ class TransactionService
             ];
         }
 
-        // 2. Hitung Rincian Finansial (Subtotal, Diskon Bertingkat, Pajak 10%, Grand Total, Kembalian)
+        // 2. Validasi Syarat Minimal Pembelian untuk Setiap Diskon
+        $rawSubtotal = 0.0;
+        foreach ($resolvedItems as $rItem) {
+            $rawSubtotal += $rItem['subtotal'];
+        }
+
+        foreach ($discountsInput as $disc) {
+            $discountId = isset($disc['discount_id']) && $disc['discount_id'] !== '' ? (int)$disc['discount_id'] : null;
+            if ($discountId) {
+                $discountRecord = $this->discountMasterModel->find($discountId);
+                if ($discountRecord) {
+                    $minPurchase = (float)$discountRecord['min_purchase'];
+                    if ($minPurchase > 0 && $rawSubtotal < $minPurchase) {
+                        throw new InvalidArgumentException(
+                            sprintf(
+                                "Diskon '%s' tidak dapat digunakan karena minimal pembelian adalah Rp %s (Subtotal belanja saat ini: Rp %s).",
+                                $discountRecord['name'],
+                                number_format($minPurchase, 0, ',', '.'),
+                                number_format($rawSubtotal, 0, ',', '.')
+                            )
+                        );
+                    }
+                }
+            }
+        }
+
+        // 3. Hitung Rincian Finansial (Subtotal, Diskon Bertingkat, Pajak 10%, Grand Total, Kembalian)
         $computed = $this->calculator->computeFullTransaction($resolvedItems, $discountsInput, $cashReceived);
 
         if ($paymentMethod === 'cash' && $cashReceived < $computed['grand_total']) {

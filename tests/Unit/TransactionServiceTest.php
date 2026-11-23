@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Transaction;
 use App\Services\PricingCalculator;
 use App\Services\TransactionService;
+use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
@@ -104,5 +105,26 @@ class TransactionServiceTest extends TestCase
 
         $this->assertNotNull($tx);
         $this->assertEquals('Budi Santoso (Tamu)', $tx['customer_name']);
+    }
+
+    public function testDiscountWithMinPurchaseThrowsExceptionIfSubtotalInsufficient(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        // Diskon VIP 15% (ID 4) punya minimal belanja Rp 5.000.000
+        // Produk 3 harganya Rp 1.690.000 (subtotal < 5.000.000)
+        $payload = [
+            'user_id' => 1,
+            'items' => [
+                ['product_id' => 3, 'quantity' => 1],
+            ],
+            'discounts' => [
+                ['name' => 'Diskon VIP 15%', 'type' => 'percentage', 'value' => 15, 'discount_id' => 4],
+            ],
+            'payment_method' => 'cash',
+            'cash_received' => 2000000.0,
+        ];
+
+        $this->transactionService->createTransaction($payload);
     }
 }

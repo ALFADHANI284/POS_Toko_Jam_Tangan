@@ -73,7 +73,8 @@ class ChronoPos {
                 const name = btn.dataset.name;
                 const type = btn.dataset.type;
                 const value = btn.dataset.value;
-                this.addDiscount(name, type, value, id);
+                const minPurchase = parseFloat(btn.dataset.minPurchase) || 0;
+                this.addDiscount(name, type, value, id, minPurchase);
             });
         });
 
@@ -211,10 +212,93 @@ class ChronoPos {
         this.renderCart();
     }
 
-    addDiscount(name, type, value, discountId = null) {
+    showDiscountAlert(title, message = '', type = 'warning') {
+        const container = document.getElementById('discountAlertContainer');
+        if (!container) return;
+
+        let iconClass = 'bi-exclamation-triangle-fill';
+        if (type === 'danger') iconClass = 'bi-x-circle-fill';
+        if (type === 'info') iconClass = 'bi-info-circle-fill';
+        if (type === 'success') iconClass = 'bi-check-circle-fill';
+
+        container.style.display = 'block';
+        container.innerHTML = `
+            <div class="discount-alert discount-alert-${type}" id="activeDiscountAlert">
+                <div class="discount-alert-icon">
+                    <i class="bi ${iconClass}"></i>
+                </div>
+                <div class="discount-alert-content">
+                    <div class="discount-alert-title">${title}</div>
+                    ${message ? `<div class="discount-alert-body">${message}</div>` : ''}
+                </div>
+                <button type="button" class="discount-alert-close" onclick="posApp.hideDiscountAlert()" title="Tutup">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+        `;
+
+        if (this._alertTimeout) clearTimeout(this._alertTimeout);
+        this._alertTimeout = setTimeout(() => {
+            this.hideDiscountAlert();
+        }, 4500);
+    }
+
+    hideDiscountAlert() {
+        const container = document.getElementById('discountAlertContainer');
+        const alertEl = document.getElementById('activeDiscountAlert');
+        if (alertEl) {
+            alertEl.classList.add('fade-out');
+            setTimeout(() => {
+                if (container) {
+                    container.innerHTML = '';
+                    container.style.display = 'none';
+                }
+            }, 200);
+        } else if (container) {
+            container.innerHTML = '';
+            container.style.display = 'none';
+        }
+    }
+
+    addDiscount(name, type, value, discountId = null, minPurchase = 0) {
         if (!name || value <= 0) {
-            alert('Nilai diskon tidak valid.');
-            return;
+            this.showDiscountAlert('Diskon Tidak Valid', 'Mohon periksa nama atau persentase/nominal diskon.', 'danger');
+            return false;
+        }
+
+        // Hitung subtotal keranjang belanja saat ini
+        let subtotal = 0;
+        this.cart.forEach(item => {
+            subtotal += item.price * item.quantity;
+        });
+
+        if (subtotal <= 0) {
+            this.showDiscountAlert('Keranjang Belanja Kosong', 'Pilih jam tangan ke keranjang terlebih dahulu sebelum menerapkan promo.', 'warning');
+            return false;
+        }
+
+        // Cari master discount jika ID disertakan
+        if (discountId && (!minPurchase || minPurchase === 0)) {
+            const preset = this.discountsMaster.find(d => d.id == discountId);
+            if (preset) {
+                minPurchase = parseFloat(preset.min_purchase) || 0;
+            }
+        }
+
+        minPurchase = parseFloat(minPurchase) || 0;
+        if (minPurchase > 0 && subtotal < minPurchase) {
+            this.showDiscountAlert(
+                `Promo ${name} Belum Memenuhi Syarat`,
+                `Minimal belanja: <strong>Rp ${minPurchase.toLocaleString('id-ID')}</strong><br>Subtotal saat ini: <strong>Rp ${subtotal.toLocaleString('id-ID')}</strong> (Kurang Rp ${(minPurchase - subtotal).toLocaleString('id-ID')})`,
+                'warning'
+            );
+            return false;
+        }
+
+        // Hindari duplikasi diskon promo yang sama
+        if (discountId && this.discounts.some(d => d.discount_id === parseInt(discountId))) {
+            this.showDiscountAlert('Promo Sudah Terpasang', `Tingkat diskon <strong>"${name}"</strong> sudah ada pada transaksi ini.`, 'info');
+            return false;
         }
 
         this.discounts.push({
@@ -222,14 +306,21 @@ class ChronoPos {
             type: type, // 'percentage' or 'fixed'
             value: parseFloat(value),
             discount_id: discountId ? parseInt(discountId) : null,
+            min_purchase: minPurchase,
         });
 
         this.updateCalculation();
+        this.showDiscountAlert('Diskon Berhasil Diterapkan', `Tingkat diskon <strong>"${name}"</strong> telah ditambahkan.`, 'success');
+        return true;
     }
 
     removeDiscount(index) {
+        const removedName = this.discounts[index]?.name;
         this.discounts.splice(index, 1);
         this.updateCalculation();
+        if (removedName) {
+            this.showDiscountAlert('Diskon Dilepas', `Diskon <strong>"${removedName}"</strong> telah dihapus dari rincian.`, 'info');
+        }
     }
 
     handleAddDiscountModal() {
@@ -238,22 +329,24 @@ class ChronoPos {
             const selectPreset = document.getElementById('selectPresetDiscount');
             const discountId = selectPreset.value;
             if (!discountId) {
-                alert('Pilih diskon dari daftar.');
+                this.showDiscountAlert('Pilih Promo', 'Silakan pilih salah satu promo dari daftar.', 'warning');
                 return;
             }
             const preset = this.discountsMaster.find(d => d.id == discountId);
             if (preset) {
-                this.addDiscount(preset.name, preset.type, preset.value, preset.id);
+                const added = this.addDiscount(preset.name, preset.type, preset.value, preset.id, preset.min_purchase);
+                if (!added) return;
             }
         } else {
             const name = document.getElementById('customDiscountName').value.trim();
             const type = document.getElementById('customDiscountType').value;
             const value = parseFloat(document.getElementById('customDiscountValue').value);
             if (!name || isNaN(value) || value <= 0) {
-                alert('Mohon isi nama dan nominal diskon dengan benar.');
+                this.showDiscountAlert('Input Kurang Tepat', 'Mohon isi nama dan nominal diskon dengan benar.', 'danger');
                 return;
             }
-            this.addDiscount(name, type, value, null);
+            const added = this.addDiscount(name, type, value, null, 0);
+            if (!added) return;
         }
 
         // Close modal safely in Bootstrap 5
@@ -375,6 +468,62 @@ class ChronoPos {
 
     updateCalculation() {
         const totals = this.calculateTotals();
+
+        // 1. Validasi diskon aktif jika subtotal berkurang (misal item dihapus atau dikurangi)
+        if (this.discounts.length > 0 && totals.subtotal > 0) {
+            const removed = [];
+            this.discounts = this.discounts.filter(disc => {
+                const min = disc.min_purchase || (disc.discount_id ? (parseFloat(this.discountsMaster.find(d => d.id == disc.discount_id)?.min_purchase) || 0) : 0);
+                if (min > 0 && totals.subtotal < min) {
+                    removed.push(`${disc.name} (Min. Rp ${min.toLocaleString('id-ID')})`);
+                    return false;
+                }
+                return true;
+            });
+
+            if (removed.length > 0) {
+                this.showDiscountAlert(
+                    'Diskon Dilepas Otomatis',
+                    `Subtotal belanja tidak lagi memenuhi syarat minimal pembelian promo:<br>• ${removed.join('<br>• ')}`,
+                    'warning'
+                );
+                return this.updateCalculation();
+            }
+        } else if (totals.subtotal === 0 && this.discounts.length > 0) {
+            this.discounts = [];
+        }
+
+        // 2. Update status tombol Cepat Diskon (visual & title info)
+        document.querySelectorAll('.btn-quick-discount').forEach(btn => {
+            const min = parseFloat(btn.dataset.minPurchase) || 0;
+            if (min > 0 && (totals.subtotal < min || totals.subtotal === 0)) {
+                btn.classList.add('opacity-50');
+                btn.classList.remove('btn-outline-primary');
+                btn.classList.add('btn-outline-secondary');
+            } else {
+                btn.classList.remove('opacity-50');
+                btn.classList.remove('btn-outline-secondary');
+                btn.classList.add('btn-outline-primary');
+            }
+        });
+
+        // 3. Update opsi pada modal select promo
+        const selectPreset = document.getElementById('selectPresetDiscount');
+        if (selectPreset) {
+            Array.from(selectPreset.options).forEach(opt => {
+                if (!opt.value) return;
+                const min = parseFloat(opt.dataset.minPurchase) || 0;
+                if (min > 0 && (totals.subtotal < min || totals.subtotal === 0)) {
+                    opt.disabled = true;
+                    if (!opt.text.includes('[Belum Capai Min. Belanja]')) {
+                        opt.text = opt.text + ' [Belum Capai Min. Belanja]';
+                    }
+                } else {
+                    opt.disabled = false;
+                    opt.text = opt.text.replace(' [Belum Capai Min. Belanja]', '');
+                }
+            });
+        }
 
         // Subtotal
         if (this.subtotalEl) this.subtotalEl.innerText = 'Rp ' + totals.subtotal.toLocaleString('id-ID');

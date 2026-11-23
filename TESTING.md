@@ -50,7 +50,7 @@ Perintah ini akan menampilkan nama-nama pengujian dalam bentuk kalimat bahasa In
 
 ---
 
-## 3. Rincian Skenario yang Diuji (15 Tests, 51 Assertions)
+## 3. Rincian Skenario yang Diuji (16 Tests, 52 Assertions)
 
 ### A. PricingCalculatorTest (`tests/Unit/PricingCalculatorTest.php`)
 Menguji class `App\Services\PricingCalculator` yang bertanggung jawab atas seluruh matematika transaksi:
@@ -73,17 +73,18 @@ Menguji class `App\Services\TransactionService` yang mengatur integritas transak
 | 8 | `testInsufficientStockThrowsException` | Memastikan transaksi **ditolak seketika** jika stok jam tangan di gudang tidak mencukupi jumlah pembelian. |
 | 9 | `testSuccessfulTransactionCreationAndStockDeduction` | Memastikan transaksi sukses tersimpan di database dan **stok jam otomatis berkurang** secara tepat. |
 | 10 | `testWalkInCustomerCustomNameIsPreserved` | Memastikan kasir dapat mengetik nama manual untuk pelanggan umum/walk-in tanpa mendaftarkan member. |
+| 11 | `testDiscountWithMinPurchaseThrowsExceptionIfSubtotalInsufficient` | Memastikan transaksi **ditolak** jika memilih diskon promo yang belum memenuhi syarat minimal pembelian. |
 
 ### C. ModelTest (`tests/Unit/ModelTest.php`)
 Menguji integritas data model dan relasi tabel:
 
 | No | Nama Test Method | Skenario Pengujian |
 | :--- | :--- | :--- |
-| 11 | `testUserAndProfileOneToOneRelationship` | Memastikan relasi One-to-One tabel `users` dan `user_profiles` terhubung dengan benar. |
-| 12 | `testProductBelongsToBrandAndCategory` | Memastikan jam tangan terelasi dengan benar ke Brand (Seiko, Rolex, dll) dan Kategori (Automatic, Diver, dll). |
-| 13 | `testCategoryAndBrandCounts` | Memastikan query agregasi master data berjalan lancar. |
-| 14 | `testDiscountLookupByCode` | Menguji pencarian kode promo kasir (contoh: `PROMO10`, `POTONG50K`). |
-| 15 | `testCustomerSearch` | Menguji pencarian member pelanggan berdasarkan kode atau nama. |
+| 12 | `testUserAndProfileOneToOneRelationship` | Memastikan relasi One-to-One tabel `users` dan `user_profiles` terhubung dengan benar. |
+| 13 | `testProductBelongsToBrandAndCategory` | Memastikan jam tangan terelasi dengan benar ke Brand (Seiko, Rolex, dll) dan Kategori (Automatic, Diver, dll). |
+| 14 | `testCategoryAndBrandCounts` | Memastikan query agregasi master data berjalan lancar. |
+| 15 | `testDiscountLookupByCode` | Menguji pencarian kode promo kasir (contoh: `PROMO10`, `POTONG50K`). |
+| 16 | `testCustomerSearch` | Menguji pencarian member pelanggan berdasarkan kode atau nama. |
 
 ---
 
@@ -115,6 +116,6 @@ Berikut rangkuman jawaban jika penguji menanyakan aspek testing ini saat sidang:
    ```
 4. Tunjukkan pesan penutup:
    ```text
-   OK (15 tests, 51 assertions)
+   OK (16 tests, 52 assertions)
    ```
 5. Jelaskan bahwa seluruh alur backend, relasi database, dan kalkulasi uang kasir telah tervalidasi 100% otomatis.

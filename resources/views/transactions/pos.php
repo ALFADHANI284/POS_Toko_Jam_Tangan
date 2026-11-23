@@ -171,6 +171,9 @@ use App\Core\Session;
                         </button>
                     </div>
 
+                    <!-- Modern Animated Alert Banner untuk Diskon Bertingkat -->
+                    <div id="discountAlertContainer" style="display: none;"></div>
+
                     <!-- Tombol Cepat Pilihan Diskon Master -->
                     <div class="d-flex flex-wrap gap-1 mb-2">
                         <?php foreach ($activeDiscounts as $ad): ?>
@@ -180,8 +183,12 @@ use App\Core\Session;
                                 data-name="<?= htmlspecialchars($ad['name']) ?>"
                                 data-type="<?= $ad['type'] ?>"
                                 data-value="<?= $ad['value'] ?>"
-                                title="Klik untuk menerapkan tingkat diskon ini">
+                                data-min-purchase="<?= (float)$ad['min_purchase'] ?>"
+                                title="Min. Belanja: Rp <?= number_format($ad['min_purchase'], 0, ',', '.') ?>">
                             <i class="bi bi-plus"></i><?= htmlspecialchars($ad['name']) ?>
+                            <?php if ((float)$ad['min_purchase'] > 0): ?>
+                            <span class="text-muted ms-1" style="font-size: 0.65rem;">(Min. <?= number_format($ad['min_purchase'] / 1000, 0) ?>k)</span>
+                            <?php endif; ?>
                         </button>
                         <?php endforeach; ?>
                     </div>
@@ -378,8 +385,8 @@ use App\Core\Session;
                     <select id="selectPresetDiscount" class="form-select">
                         <option value="">-- Pilih Promo --</option>
                         <?php foreach ($activeDiscounts as $ad): ?>
-                        <option value="<?= $ad['id'] ?>">
-                            <?= htmlspecialchars($ad['name']) ?> (<?= $ad['type'] === 'percentage' ? $ad['value'] . '%' : 'Rp ' . number_format($ad['value'], 0, ',', '.') ?>)
+                        <option value="<?= $ad['id'] ?>" data-min-purchase="<?= (float)$ad['min_purchase'] ?>">
+                            <?= htmlspecialchars($ad['name']) ?> (<?= $ad['type'] === 'percentage' ? $ad['value'] . '%' : 'Rp ' . number_format($ad['value'], 0, ',', '.') ?> - Min. Rp <?= number_format($ad['min_purchase'], 0, ',', '.') ?>)
                         </option>
                         <?php endforeach; ?>
                     </select>
