@@ -20,10 +20,56 @@ $activeTab = $active_tab ?? 'overview';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
+    <!-- Custom CSS with cache-busting -->
+    <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>?v=<?= time() ?>">
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style id="themeCriticalCss">
+        [data-theme="dark"], [data-bs-theme="dark"], body.dark-mode {
+            background-color: #0b0d13 !important;
+            color: #f3f4f8 !important;
+        }
+        [data-theme="dark"] .left-dock, [data-bs-theme="dark"] .left-dock {
+            background: #10121a !important;
+            border-color: #222634 !important;
+        }
+        [data-theme="dark"] .top-navbar, [data-bs-theme="dark"] .top-navbar,
+        [data-theme="dark"] .custom-card, [data-bs-theme="dark"] .custom-card,
+        [data-theme="dark"] .balance-card, [data-bs-theme="dark"] .balance-card,
+        [data-theme="dark"] .mini-stat-card, [data-bs-theme="dark"] .mini-stat-card,
+        [data-theme="dark"] .cart-sticky-panel, [data-bs-theme="dark"] .cart-sticky-panel,
+        [data-theme="dark"] .product-card, [data-bs-theme="dark"] .product-card {
+            background-color: #141722 !important;
+            border-color: #222634 !important;
+            color: #f3f4f8 !important;
+        }
+        [data-theme="dark"] .product-price-tag, [data-bs-theme="dark"] .product-price-tag,
+        [data-theme="dark"] .balance-amount, [data-bs-theme="dark"] .balance-amount,
+        [data-theme="dark"] .greeting-title, [data-bs-theme="dark"] .greeting-title {
+            color: #f3f4f8 !important;
+        }
+        [data-theme="dark"] .table-custom td, [data-bs-theme="dark"] .table-custom td,
+        [data-theme="dark"] .table-custom th, [data-bs-theme="dark"] .table-custom th {
+            border-color: #222634 !important;
+            color: #f3f4f8 !important;
+        }
+        [data-theme="dark"] .bg-white, [data-bs-theme="dark"] .bg-white {
+            background-color: #141722 !important;
+        }
+        [data-theme="dark"] .bg-light, [data-bs-theme="dark"] .bg-light {
+            background-color: #0e1017 !important;
+        }
+        [data-theme="dark"] .text-dark, [data-bs-theme="dark"] .text-dark {
+            color: #f3f4f8 !important;
+        }
+    </style>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('cc_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
+        })();
+    </script>
 </head>
 <body>
 
@@ -31,8 +77,8 @@ $activeTab = $active_tab ?? 'overview';
 <aside class="left-dock no-print">
     <div class="d-flex flex-column align-items-center">
         <!-- Theme toggle icon -->
-        <button class="dock-icon theme-btn mb-4 border-0 bg-transparent text-secondary" title="Tema" type="button">
-            <i class="bi bi-brightness-high"></i>
+        <button class="dock-icon theme-btn mb-4 border-0 bg-transparent text-secondary" id="themeToggleBtn" onclick="toggleAppTheme()" title="Ganti Tema (Gelap/Terang)" type="button">
+            <i class="bi bi-brightness-high" id="themeToggleIcon"></i>
         </button>
 
         <!-- Navigation Dock Icons -->
@@ -205,6 +251,60 @@ $activeTab = $active_tab ?? 'overview';
 
 <!-- Bootstrap 5 Bundle JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Dark Mode Theme Handler -->
+<script>
+function applyThemeState(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    if (document.body) {
+        document.body.setAttribute('data-theme', theme);
+        document.body.setAttribute('data-bs-theme', theme);
+        if (theme === 'dark') {
+            document.body.classList.add('dark-mode');
+        } else {
+            document.body.classList.remove('dark-mode');
+        }
+    }
+    try {
+        localStorage.setItem('cc_theme', theme);
+    } catch (e) {}
+
+    const icon = document.getElementById('themeToggleIcon');
+    const btn = document.getElementById('themeToggleBtn');
+    if (icon) {
+        if (theme === 'dark') {
+            icon.className = 'bi bi-moon-stars-fill text-warning';
+            if (btn) btn.title = 'Beralih ke Mode Terang';
+        } else {
+            icon.className = 'bi bi-brightness-high text-secondary';
+            if (btn) btn.title = 'Beralih ke Mode Gelap';
+        }
+    }
+}
+
+function toggleAppTheme() {
+    const isDark = (document.documentElement.getAttribute('data-bs-theme') === 'dark') || 
+                   (document.documentElement.getAttribute('data-theme') === 'dark') ||
+                   (document.body && document.body.classList.contains('dark-mode'));
+    const newTheme = isDark ? 'light' : 'dark';
+    applyThemeState(newTheme);
+}
+
+// Inisialisasi icon saat DOM selesai dimuat
+document.addEventListener('DOMContentLoaded', function() {
+    const activeTheme = localStorage.getItem('cc_theme') || 'light';
+    applyThemeState(activeTheme);
+
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+        btn.onclick = function(e) {
+            e.preventDefault();
+            toggleAppTheme();
+        };
+    }
+});
+</script>
 
 </body>
 </html>
